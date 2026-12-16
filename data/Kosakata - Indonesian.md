@@ -1,0 +1,1 @@
+../../../OneDrive/Documents/Jepang/Kosakata/Kosakata - Indonesian.md
