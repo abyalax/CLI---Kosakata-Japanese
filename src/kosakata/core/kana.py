@@ -108,8 +108,10 @@ def to_hiragana(text: str) -> str:
 def _expand_long_vowels(text: str) -> str:
     out: list[str] = []
     for c in text:
-        if c == "ー" and out and out[-1] in _VOWEL_OF:
-            out.append(_VOWEL_OF[out[-1]])
+        if c == "ー":
+            if out and out[-1] in _VOWEL_OF:
+                out.append(_VOWEL_OF[out[-1]])
+            # Skip leading ー (no preceding character to expand)
         else:
             out.append(c)
     return "".join(out)

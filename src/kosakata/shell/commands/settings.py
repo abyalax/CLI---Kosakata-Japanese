@@ -114,7 +114,7 @@ def _complete_set(session: Session, done: list[str], current: str):
         return list(MODE_OPTIONS.items())
     if key == "lessons":
         return lesson_options(session)
-    if key in ("shuffle", "typo", "hints", "strict"):
+    if key in ("shuffle", "typo", "hints", "strict", "timer"):
         return list(_ON_OFF.items())
     return []
 

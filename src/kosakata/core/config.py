@@ -34,6 +34,7 @@ class Settings:
     hints: bool = True
     strict: bool = True
     choices: int = 4
+    timer: bool = True
 
 
 SETTING_HELP: dict[str, str] = {
@@ -46,9 +47,10 @@ SETTING_HELP: dict[str, str] = {
     "hints": "izinkan hint ? saat quiz (on/off)",
     "strict": "lewati pelajaran yang jumlah baris JP ≠ ID (on/off); off = pasangkan sebisanya",
     "choices": "jumlah pilihan pada mode pilihan ganda (2-6)",
+    "timer": "timer per soal (on/off)",
 }
 SETTING_KEYS = tuple(SETTING_HELP)
-BOOL_KEYS = ("shuffle", "typo", "hints", "strict")
+BOOL_KEYS = ("shuffle", "typo", "hints", "strict", "timer")
 
 _TRUE = {"on", "true", "yes", "y", "ya", "1", "aktif", "hidup"}
 _FALSE = {"off", "false", "no", "n", "tidak", "t", "0", "mati", "nonaktif"}

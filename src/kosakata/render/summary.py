@@ -27,7 +27,7 @@ def _verdict_line(accuracy: float) -> str:
     return "Tetap semangat — ulangi lagi, pasti naik."
 
 
-def summary_panel(s: Summary, *, stopped: bool = False, planned: int = 0) -> Panel:
+def summary_panel(s: Summary, *, stopped: bool = False, planned: int = 0, timer: bool = True) -> Panel:
     grid = Table.grid(padding=(0, 3))
     grid.add_column(style="muted")
     grid.add_column()
@@ -42,7 +42,8 @@ def summary_panel(s: Summary, *, stopped: bool = False, planned: int = 0) -> Pan
     detail.append("  ·  ")
     detail.append(f"{s.skipped} lewat", style="muted")
     grid.add_row("Rincian", detail)
-    grid.add_row("Waktu", f"{fmt_seconds(s.seconds)}  (rata-rata {s.average:.1f}s / soal)")
+    if timer:
+        grid.add_row("Waktu", f"{fmt_seconds(s.seconds)}  (rata-rata {s.average:.1f}s / soal)")
     grid.add_row("Streak terbaik", str(s.best_streak))
     title = "Quiz dihentikan" if stopped and planned and s.total < planned else "Quiz selesai"
     return Panel(

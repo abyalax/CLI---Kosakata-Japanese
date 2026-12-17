@@ -33,3 +33,10 @@ def test_placeholder_and_spaces_ignored():
 
 def test_wrong_answer_differs():
     assert canon_ja("せんせい") != canon_ja("sensee", romaji=True)
+
+
+def test_leading_long_vowel_ignored():
+    # Leading ー should be ignored (tolerance for user input)
+    assert canon_ja("にち") == canon_ja("ーにち")
+    assert canon_ja("いち") == canon_ja("ーいち")
+    assert canon_ja("あめ") == canon_ja("ーあめ")

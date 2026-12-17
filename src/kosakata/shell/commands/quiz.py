@@ -41,6 +41,7 @@ def _parser() -> ShellArgumentParser:
     p.add_argument("--shuffle", action=argparse.BooleanOptionalAction, default=None)
     p.add_argument("--typo", action=argparse.BooleanOptionalAction, default=None)
     p.add_argument("--hints", action=argparse.BooleanOptionalAction, default=None)
+    p.add_argument("--timer", action=argparse.BooleanOptionalAction, default=None)
     return p
 
 
@@ -67,6 +68,7 @@ def _config_from(session: Session, args: list[str]) -> QuizConfig:
         typo=pick(ns.typo, s.typo),
         hints=pick(ns.hints, s.hints),
         choices=s.choices,
+        timer=pick(ns.timer, s.timer),
     )
 
 
@@ -90,6 +92,7 @@ def _complete_quiz(session: Session, done: list[str], current: str) -> list[tupl
             ("--no-shuffle", "urutan sesuai buku"),
             ("--no-typo", "tanpa toleransi typo"),
             ("--no-hints", "matikan hint"),
+            ("--no-timer", "matikan timer per soal"),
         ]
     return []
 
@@ -274,7 +277,7 @@ def _finish(session: Session, run: QuizRun, config: QuizConfig, stopped: bool) -
         ui.warn("Quiz dihentikan sebelum ada jawaban.")
         return
     summary = run.summary()
-    ui.print(render.summary_panel(summary, stopped=stopped, planned=run.total))
+    ui.print(render.summary_panel(summary, stopped=stopped, planned=run.total, timer=config.timer))
     wrong = run.wrong_questions()
     session.last_wrong, session.last_config = wrong, config
     if wrong:

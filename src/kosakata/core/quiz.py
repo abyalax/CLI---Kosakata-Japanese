@@ -34,6 +34,7 @@ class QuizConfig:
     typo: bool = True
     hints: bool = True
     choices: int = 4
+    timer: bool = True  # timer per soal
 
 
 @dataclass(frozen=True)
@@ -275,8 +276,9 @@ class QuizRun:
     def _finish(self, kind: str, *, given: str = "", interpreted: str = "") -> Result:
         q = self.current
         now = self._clock()
+        elapsed = (now - self._q_started) if self.config.timer else 0.0
         result = Result(
-            q, kind, given, interpreted, now - self._q_started, self._hints, _points(kind, self._hints)
+            q, kind, given, interpreted, elapsed, self._hints, _points(kind, self._hints)
         )
         self.results.append(result)
         if result.ok:
@@ -300,7 +302,7 @@ class QuizRun:
         total = len(results)
         count = lambda kind: sum(r.verdict == kind for r in results)  # noqa: E731
         ok = sum(r.ok for r in results)
-        seconds = self._clock() - self._started
+        seconds = (self._clock() - self._started) if self.config.timer else 0.0
         return Summary(
             total=total,
             correct=count(CORRECT),
@@ -310,6 +312,6 @@ class QuizRun:
             points=self.points,
             accuracy=(ok / total * 100) if total else 0.0,
             seconds=seconds,
-            average=(seconds / total) if total else 0.0,
+            average=(seconds / total) if total and self.config.timer else 0.0,
             best_streak=self.best_streak,
         )
